@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anarchy-dorks"
+version = "1.0.1"
+description = "Unified Python SDK for the Anarchy API with legacy ZAnarchy compatibility"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "Anarchy Dorks Contributors"}]
+keywords = ["anarchy", "sdk", "api", "python", "community"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+license = {text = "MIT"}
+dependencies = ["httpx>=0.24", "json-minify>=0.3.0", "websocket-client>=1.6"]
+
+[project.optional-dependencies]
+websocket = []
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["anarchy_dorks*"]
+
+[tool.setuptools.package-data]
+anarchy_dorks = ["py.typed"]
