@@ -26,6 +26,11 @@ classifiers = [
 license = {text = "MIT"}
 dependencies = ["httpx>=0.24", "json-minify>=0.3.0", "websocket-client>=1.6"]
 
+[project.urls]
+Homepage = "https://github.com/mascuudshibane-prog/Anarchy-dorks-"
+Repository = "https://github.com/mascuudshibane-prog/Anarchy-dorks-"
+Issues = "https://github.com/mascuudshibane-prog/Anarchy-dorks-/issues"
+
 [project.optional-dependencies]
 websocket = []
 dev = ["pytest>=7"]
