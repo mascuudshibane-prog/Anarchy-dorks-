@@ -8,8 +8,7 @@ from typing import BinaryIO, Union
 from binascii import hexlify
 from time import time as timestamp
 try:
-    from json_minify import json_minify
-except ImportError:  # pragma: no cover - dependency fallback for minimal environments
+    except ImportError:  # pragma: no cover - dependency fallback for minimal environments
     def json_minify(value):
         """Compact JSON fallback when the optional helper is unavailable."""
         return json.dumps(json.loads(value), separators=(",", ":"), ensure_ascii=False)
@@ -479,7 +478,7 @@ class SubClient(client.Client):
     def send_active_obj(self, startTime: int = None, endTime: int = None, optInAdsFlags: int = 2147483647, tz: int = -timezone // 1000, timers: list = None, timestamp: int = int(timestamp() * 1000)): 
         data = {"userActiveTimeChunkList": [{"start": startTime, "end": endTime}], "timestamp": timestamp, "optInAdsFlags": optInAdsFlags, "timezone": tz} 
         if timers: data["userActiveTimeChunkList"] = timers 
-        data = json_minify(json.dumps(data))  
+        data = json.dumps(data, separators=(",", ":"), ensure_ascii=False)  
         
         response = self.session.post(f"{self.api}/community/stats/user-active-time?communityId={self.comId}", headers=self.parse_headers(data=data), data=data) 
         if response.status_code != 200: 
