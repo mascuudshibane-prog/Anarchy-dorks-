@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anarchy-dorks"
-version = "1.0.1"
+version = "1.1.0"
 description = "Unified Python SDK for the Anarchy API with legacy ZAnarchy compatibility"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -24,7 +24,7 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
 ]
 license = {text = "MIT"}
-dependencies = ["httpx>=0.24", "json-minify>=0.3.0", "websocket-client>=1.6"]
+dependencies = ["httpx>=0.24", "websocket-client>=1.6"]
 
 [project.urls]
 Homepage = "https://github.com/mascuudshibane-prog/Anarchy-dorks-"
@@ -33,7 +33,7 @@ Issues = "https://github.com/mascuudshibane-prog/Anarchy-dorks-/issues"
 
 [project.optional-dependencies]
 websocket = []
-dev = ["pytest>=7"]
+dev = ["pytest>=7", "build>=1.2", "twine>=5"]
 
 [tool.setuptools.packages.find]
 where = ["."]
