@@ -1,3 +1,2 @@
 httpx>=0.24
-json-minify>=0.3.0
 websocket-client>=1.6
