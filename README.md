@@ -165,3 +165,10 @@ If the name is already owned by another PyPI user, choose an available distribut
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+
+## Android APK feature inventory
+
+The supplied Anarchy 3.5.35427 split APK was inspected. The compiled app bundle contains UI/navigation references for online members, all members, leadership, leaderboards, wiki, community wall/posts, private/public chat, wallet, membership, profiles, moderation, and notifications. These strings do not prove undocumented API endpoints or request schemas.
+
+The APK contains LiveKit and WebRTC components. An Agora SDK was not detected. The original React Native source project is not included in the APK upload. See `docs/ANDROID_APK_INSPECTION.md` and use `app_feature_catalog()` / `feature_status()` to inspect the inventory and implementation status.
