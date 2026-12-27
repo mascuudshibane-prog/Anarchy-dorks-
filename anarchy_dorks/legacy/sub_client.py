@@ -8,7 +8,8 @@ from typing import BinaryIO, Union
 from binascii import hexlify
 from time import time as timestamp
 try:
-    except ImportError:  # pragma: no cover - dependency fallback for minimal environments
+    from json_minify import json_minify
+except ImportError:  # pragma: no cover - dependency fallback for minimal environments
     def json_minify(value):
         """Compact JSON fallback when the optional helper is unavailable."""
         return json.dumps(json.loads(value), separators=(",", ":"), ensure_ascii=False)
